@@ -1,15 +1,21 @@
 # Native device APIs · 0.10.0
 
-Import `github.com/agentinosaurus/hatch/device` for selected local connections. Applications using only `hatch.Discover` do not compile the RTSP client. See the [compilable examples](example_test.go) and [security guidance](../SECURITY.md).
+Import `github.com/agentinosaurus/hatch/device` to connect to a camera, Shelly device or Home Assistant sensor. If you already know the endpoint, you can skip discovery. Applications using only `hatch.Discover` do not compile the RTSP client. See the [compilable examples](example_test.go) and [security guidance](../SECURITY.md).
+
+## Network requirements
+
+Use a **private IPv4 address** in each endpoint URL. The device can be on another subnet reachable through a router or VPN. The client rejects hostnames, public addresses and IPv6 before calling `DialContext`. A custom dialer can further restrict permitted routes.
+
+TLS with a verified certificate is the default. If the certificate identifies the device by name, set `TLSName` to an independently trusted name. Hatch uses it for certificate verification and still dials the IP address. Use `Roots` for a trusted private CA. HTTP and RTSP require `AllowPlaintext`. Home Assistant always requires HTTPS.
 
 ## Selecting a source
 
-1. Call `hatch.Discover(ctx, hatch.Options{IncludeIoT:true})` for local advertisements. Omit the option for the original camera-only queries. DNS-SD may return several services on the same host. An advertised RTSP authority still needs a path. Home Assistant addresses are HTTPS candidates and may require a separate trusted TLS endpoint.
+1. Start with a known endpoint or call `hatch.Discover(ctx, hatch.Options{IncludeIoT: true})` for local advertisements. DNS-SD may return several services on the same host. An advertised RTSP address still needs a stream path. Home Assistant addresses are HTTPS candidates and may require a separate trusted TLS endpoint.
 2. Have the operator verify the full endpoint and explicitly select the intended function. Keep login fields in `device.Endpoint` separate from its URL. Endpoint fields are excluded from JSON. Supply one camera (stream and/or ONVIF setup at the same IP), one Shelly or one Home Assistant sensor per client.
 3. Call `device.Connect(ctx, target, opts)`. It checks the selected endpoints using RTSP DESCRIBE, ONVIF GetCapabilities or a sensor status read. The call has a 12 second deadline and fails if a requested endpoint fails. Request just the endpoint you need. A successful handshake reports what was advertised at that moment. Open a track or perform a read to verify actual operation.
 4. Use `client.Capabilities()` to select an operation. Each subscription owns one connection or polling loop. The methods block until cancellation, callback error or transport failure. Supply a separate deadline per operation. Return promptly from callbacks, avoid logging payloads and cancel on grant revocation. A callback error stops the operation and is returned unchanged. Reconnect explicitly after a failure.
 
-TLS with a verified certificate is the default. Use `TLSName` for an independently trusted certificate name and `Roots` for a trusted private CA. Only literal private IPv4 addresses are dialed. A custom `DialContext` can restrict the local routes further. HTTP and RTSP require `AllowPlaintext`. Neither bearer tokens nor plaintext camera credentials belong in URLs. No redirects, ambient proxies, cloud account or background discovery are required.
+Keep bearer tokens and camera credentials out of URLs. The client does not follow redirects or use proxy settings from the environment.
 
 ## Available operations
 
