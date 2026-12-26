@@ -1,0 +1,2852 @@
+[
+  {
+    "slug": "reolink",
+    "name": "Reolink",
+    "stream": "rtsp://CAMERA_IP:554/Preview_01_main",
+    "sub": "rtsp://CAMERA_IP:554/Preview_01_sub",
+    "reviewed": "13 October 2026",
+    "sources": [
+      "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+      "https://support.reolink.com/articles/900000621783-How-to-Configure-Reolink-Ports-Settings/",
+      "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/"
+    ],
+    "models": [
+      {
+        "name": "RLC-510WA",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/rlc-510wa/"
+          ]
+        }
+      },
+      {
+        "name": "RLC-811A",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/rlc-811a/"
+          ]
+        }
+      },
+      {
+        "name": "823S1",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/rlc-823s1/"
+          ]
+        }
+      },
+      {
+        "name": "P430",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/p430/"
+          ]
+        }
+      },
+      {
+        "name": "W320",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/w320/"
+          ]
+        }
+      },
+      {
+        "name": "P840",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/p840/"
+          ]
+        }
+      },
+      {
+        "name": "E1 Outdoor",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/e1-outdoor/"
+          ]
+        }
+      },
+      {
+        "name": "E1 Outdoor Pro",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/e1-outdoor-pro/"
+          ]
+        }
+      },
+      {
+        "name": "E1 Outdoor PoE",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/e1-outdoor-poe/"
+          ]
+        }
+      },
+      {
+        "name": "Duo 2 PoE",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/reolink-duo-poe/"
+          ]
+        }
+      },
+      {
+        "name": "Duo 2 WiFi",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/reolink-duo-wifi/"
+          ]
+        }
+      },
+      {
+        "name": "Duo 2V PoE",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/reolink-duo-2v-poe/"
+          ]
+        }
+      },
+      {
+        "name": "Video Doorbell PoE",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/reolink-video-doorbell-poe/"
+          ]
+        }
+      },
+      {
+        "name": "Video Doorbell WiFi",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/reolink-video-doorbell-wifi/"
+          ]
+        }
+      },
+      {
+        "name": "E1 Pro",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/e1-pro/"
+          ]
+        }
+      },
+      {
+        "name": "E330",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/"
+          ]
+        }
+      },
+      {
+        "name": "E1",
+        "conditional": true,
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "requires_hub",
+          "onvif": "requires_hub",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "hub_or_nvr"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/e1/"
+          ]
+        }
+      },
+      {
+        "name": "E320",
+        "conditional": true,
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "requires_hub",
+          "onvif": "requires_hub",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "hub_or_nvr"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/"
+          ]
+        }
+      },
+      {
+        "name": "Argus PT Ultra",
+        "conditional": true,
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "requires_hub",
+          "onvif": "requires_hub",
+          "continuous": "limited"
+        },
+        "requirements": [
+          "hub_or_nvr",
+          "battery_session_limit"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/argus-pt-ultra/"
+          ]
+        }
+      },
+      {
+        "name": "Argus 3 Ultra",
+        "conditional": true,
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "requires_hub",
+          "onvif": "requires_hub",
+          "continuous": "limited"
+        },
+        "requirements": [
+          "hub_or_nvr",
+          "battery_session_limit"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/argus-3-ultra/"
+          ]
+        }
+      },
+      {
+        "name": "RLC-810A",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/rlc-810a/"
+          ]
+        }
+      },
+      {
+        "name": "RLC-820A",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/rlc-820a/"
+          ]
+        }
+      },
+      {
+        "name": "RLC-510A",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/rlc-510a/"
+          ]
+        }
+      },
+      {
+        "name": "RLC-520A",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/rlc-520a/"
+          ]
+        }
+      },
+      {
+        "name": "RLC-1212A",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/rlc-1212a/"
+          ]
+        }
+      },
+      {
+        "name": "RLC-1224A",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/rlc-1224a/"
+          ]
+        }
+      },
+      {
+        "name": "CX410",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/cx410/"
+          ]
+        }
+      },
+      {
+        "name": "CX810",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/cx810/"
+          ]
+        }
+      },
+      {
+        "name": "E1 Zoom",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/e1-zoom/"
+          ]
+        }
+      },
+      {
+        "name": "TrackMix PoE",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/reolink-trackmix-poe/"
+          ]
+        }
+      },
+      {
+        "name": "TrackMix WiFi",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/reolink-trackmix-wifi/"
+          ]
+        }
+      },
+      {
+        "name": "Duo 3 PoE",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/",
+            "https://reolink.com/product/reolink-duo-3-poe/"
+          ]
+        }
+      },
+      {
+        "name": "NVR",
+        "recorder": true,
+        "aliases": [
+          "RLN8-410",
+          "RLN16-410",
+          "RLN36"
+        ],
+        "path": "rtsp://RECORDER_IP:554/Preview_CHANNEL_main",
+        "sub": "rtsp://RECORDER_IP:554/Preview_CHANNEL_sub",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp",
+          "channel"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/"
+          ]
+        }
+      },
+      {
+        "name": "Home Hub",
+        "recorder": true,
+        "conditional": true,
+        "path": "rtsp://RECORDER_IP:554/Preview_CHANNEL_main",
+        "sub": "rtsp://RECORDER_IP:554/Preview_CHANNEL_sub",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "conditional",
+          "onvif": "unknown",
+          "continuous": "limited"
+        },
+        "requirements": [
+          "enable_rtsp",
+          "verify_channel",
+          "battery_session_limit",
+          "channel"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.reolink.com/articles/900000617826-Which-Reolink-Products-Support-CGI-RTSP-ONVIF/",
+            "https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "tapo",
+    "name": "TP-Link Tapo",
+    "aliases": [
+      "Tapo"
+    ],
+    "stream": "rtsp://CAMERA_IP:554/stream1",
+    "sub": "rtsp://CAMERA_IP:554/stream2",
+    "reviewed": "13 October 2026",
+    "sources": [
+      "https://www.tp-link.com/us/support/faq/2680/"
+    ],
+    "models": [
+      {
+        "name": "C100",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c100/"
+          ]
+        }
+      },
+      {
+        "name": "C110",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c110/"
+          ]
+        }
+      },
+      {
+        "name": "C120",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c120/"
+          ]
+        }
+      },
+      {
+        "name": "C125",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c125/"
+          ]
+        }
+      },
+      {
+        "name": "C200",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c200/"
+          ]
+        }
+      },
+      {
+        "name": "C210",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c210/"
+          ]
+        }
+      },
+      {
+        "name": "C220",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c220/"
+          ]
+        }
+      },
+      {
+        "name": "C225",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c225/"
+          ]
+        }
+      },
+      {
+        "name": "C230",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c230/"
+          ]
+        }
+      },
+      {
+        "name": "C310",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c310/",
+            "https://www.tp-link.com/nordic/home-networking/cloud-camera/tapo-c310/v1/"
+          ]
+        }
+      },
+      {
+        "name": "C320WS",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c320ws/",
+            "https://www.tp-link.com/pl/home-networking/cloud-camera/tapo-c320ws/v1/"
+          ]
+        }
+      },
+      {
+        "name": "C325WB",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c325wb/"
+          ]
+        }
+      },
+      {
+        "name": "C500",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c500/"
+          ]
+        }
+      },
+      {
+        "name": "C510W",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c510w/"
+          ]
+        }
+      },
+      {
+        "name": "C520WS",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c520ws/"
+          ]
+        }
+      },
+      {
+        "name": "C530WS",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c530ws/"
+          ]
+        }
+      },
+      {
+        "name": "C560WS",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "supported",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/2680/",
+            "https://www.tapo.com/us/product/smart-camera/tapo-c560ws/"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "amcrest",
+    "name": "Amcrest",
+    "stream": "rtsp://CAMERA_IP:554/cam/realmonitor?channel=1&subtype=0",
+    "sub": "rtsp://CAMERA_IP:554/cam/realmonitor?channel=1&subtype=1",
+    "reviewed": "13 October 2026",
+    "sources": [
+      "https://support.amcrest.com/hc/en-us/articles/360059019972-Accessing-Amcrest-Products-Using-RTSP",
+      "https://www.youtube.com/watch?v=1A4dRS_MQJ4"
+    ],
+    "models": [
+      {
+        "name": "IP2M-841",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.amcrest.com/hc/en-us/articles/360059019972-Accessing-Amcrest-Products-Using-RTSP"
+          ]
+        }
+      },
+      {
+        "name": "IP2M-846",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.amcrest.com/hc/en-us/articles/360059019972-Accessing-Amcrest-Products-Using-RTSP"
+          ]
+        }
+      },
+      {
+        "name": "IP3M-941",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.amcrest.com/hc/en-us/articles/360059019972-Accessing-Amcrest-Products-Using-RTSP"
+          ]
+        }
+      },
+      {
+        "name": "IP3M-HX2",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.amcrest.com/hc/en-us/articles/360059019972-Accessing-Amcrest-Products-Using-RTSP"
+          ]
+        }
+      },
+      {
+        "name": "IP2M-842",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.amcrest.com/hc/en-us/articles/360059019972-Accessing-Amcrest-Products-Using-RTSP"
+          ]
+        }
+      },
+      {
+        "name": "IP4M-1026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.amcrest.com/hc/en-us/articles/360059019972-Accessing-Amcrest-Products-Using-RTSP"
+          ]
+        }
+      },
+      {
+        "name": "IP4M-1028",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.amcrest.com/hc/en-us/articles/360059019972-Accessing-Amcrest-Products-Using-RTSP"
+          ]
+        }
+      },
+      {
+        "name": "IP2M-841E",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.amcrest.com/hc/en-us/articles/360059019972-Accessing-Amcrest-Products-Using-RTSP"
+          ]
+        }
+      },
+      {
+        "name": "IP5M-1176E",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.amcrest.com/hc/en-us/articles/360059019972-Accessing-Amcrest-Products-Using-RTSP"
+          ]
+        }
+      },
+      {
+        "name": "IP8M-2493E",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.amcrest.com/hc/en-us/articles/360059019972-Accessing-Amcrest-Products-Using-RTSP"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "hikvision",
+    "name": "Hikvision",
+    "stream": "rtsp://CAMERA_IP:554/Streaming/channels/101",
+    "sub": "rtsp://CAMERA_IP:554/Streaming/channels/102",
+    "reviewed": "13 October 2026",
+    "sources": [
+      "https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-",
+      "https://www.hikvision.com/content/dam/hikvision/usa/data-sheet/DS-2CD2347G2-LU-DataSheet.pdf"
+    ],
+    "models": [
+      {
+        "name": "DS-2CD2347G2-LU",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-",
+            "https://www.hikvision.com/content/dam/hikvision/usa/data-sheet/DS-2CD2347G2-LU-DataSheet.pdf"
+          ]
+        }
+      },
+      {
+        "name": "DS-2CD2387G2-LU",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-",
+            "https://www.hikvision.com/us-en/products/network-products/network-cameras/colorvu-series/ds-2cd2387g2-lu/"
+          ]
+        }
+      },
+      {
+        "name": "DS-2CD2047G2-LU",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-"
+          ]
+        }
+      },
+      {
+        "name": "DS-2CD2087G2-L",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-",
+            "https://www.hikvision.com/us-en/products/network-products/network-cameras/colorvu-series/ds-2cd2087g2-l/"
+          ]
+        }
+      },
+      {
+        "name": "DS-2CD2147G2-LSU",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-",
+            "https://www.hikvision.com/us-en/products/network-products/network-cameras/colorvu-series/ds-2cd2147g2-lsu/"
+          ]
+        }
+      },
+      {
+        "name": "DS-2CD2347G2-LSU/SL",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-",
+            "https://www.hikvision.com/us-en/products/network-products/network-cameras/colorvu-series/ds-2cd2347g2-lsu-sl/"
+          ]
+        }
+      },
+      {
+        "name": "DS-2CD2387G2-LSU/SL",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-",
+            "https://www.hikvision.com/en/products/IP-Products/Network-Cameras/Pro-Series-EasyIP-/ds-2cd2387g2-lsu-sl/"
+          ]
+        }
+      },
+      {
+        "name": "NVR",
+        "recorder": true,
+        "aliases": [
+          "DS-7608NI-K2",
+          "DS-7608NI-K2/8P"
+        ],
+        "path": "rtsp://RECORDER_IP:554/Streaming/channels/CHANNEL01",
+        "sub": "rtsp://RECORDER_IP:554/Streaming/channels/CHANNEL02",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "channel"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-"
+          ]
+        }
+      },
+      {
+        "name": "DVR",
+        "recorder": true,
+        "conditional": true,
+        "path": "rtsp://RECORDER_IP:554/Streaming/channels/CHANNEL01",
+        "sub": "rtsp://RECORDER_IP:554/Streaming/channels/CHANNEL02",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "conditional",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "channel",
+          "verify_recorder"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "annke",
+    "name": "ANNKE",
+    "stream": "rtsp://CAMERA_IP:554/H264/ch1/main/av_stream",
+    "sub": "rtsp://CAMERA_IP:554/H264/ch1/sub/av_stream",
+    "reviewed": "13 October 2026",
+    "sources": [
+      "https://download.annke.com/Manual/HK/IPC/C800%26C500_Bullet.pdf",
+      "https://help.annke.com/hc/en-us/articles/4407792459673-10-Most-Common-Questions-and-Answers"
+    ],
+    "models": [
+      {
+        "name": "C500",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://download.annke.com/Manual/HK/IPC/C800%26C500_Bullet.pdf",
+            "https://www.annke.com/products/c500"
+          ]
+        }
+      },
+      {
+        "name": "C800",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://download.annke.com/Manual/HK/IPC/C800%26C500_Bullet.pdf",
+            "https://www.annke.com/products/c800"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "axis",
+    "name": "Axis",
+    "aliases": [
+      "Axis Communications"
+    ],
+    "stream": "rtsp://CAMERA_IP:554/axis-media/media.amp",
+    "reviewed": "13 October 2026",
+    "sources": [
+      "https://developer.axis.com/video-streaming-and-recording/video-streaming/reference/rtsp-endpoints/",
+      "https://help.axis.com/en-us/axis-m2025-le",
+      "https://www.axis.com/en-gb/products/axis-m2025-le/support"
+    ],
+    "models": [
+      {
+        "name": "M2025-LE",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://developer.axis.com/video-streaming-and-recording/video-streaming/reference/rtsp-endpoints/",
+            "https://www.axis.com/products/axis-m2025-le"
+          ]
+        }
+      },
+      {
+        "name": "M3085-V",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://developer.axis.com/video-streaming-and-recording/video-streaming/reference/rtsp-endpoints/",
+            "https://www.axis.com/products/axis-m3085-v"
+          ]
+        }
+      },
+      {
+        "name": "M3086-V",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://developer.axis.com/video-streaming-and-recording/video-streaming/reference/rtsp-endpoints/",
+            "https://www.axis.com/products/axis-m3086-v"
+          ]
+        }
+      },
+      {
+        "name": "M3088-V",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://developer.axis.com/video-streaming-and-recording/video-streaming/reference/rtsp-endpoints/",
+            "https://www.axis.com/products/axis-m3088-v"
+          ]
+        }
+      },
+      {
+        "name": "P3265-LVE",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://developer.axis.com/video-streaming-and-recording/video-streaming/reference/rtsp-endpoints/",
+            "https://www.axis.com/products/axis-p3265-lve"
+          ]
+        }
+      },
+      {
+        "name": "P3267-LVE",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://developer.axis.com/video-streaming-and-recording/video-streaming/reference/rtsp-endpoints/",
+            "https://www.axis.com/products/axis-p3267-lve"
+          ]
+        }
+      },
+      {
+        "name": "P3268-LVE",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://developer.axis.com/video-streaming-and-recording/video-streaming/reference/rtsp-endpoints/",
+            "https://www.axis.com/products/axis-p3268-lve"
+          ]
+        }
+      },
+      {
+        "name": "M3115-LVE",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://developer.axis.com/video-streaming-and-recording/video-streaming/reference/rtsp-endpoints/",
+            "https://www.axis.com/products/axis-m3115-lve"
+          ]
+        }
+      },
+      {
+        "name": "M3116-LVE",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://developer.axis.com/video-streaming-and-recording/video-streaming/reference/rtsp-endpoints/",
+            "https://www.axis.com/products/axis-m3116-lve"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "dahua",
+    "name": "Dahua",
+    "aliases": [
+      "Dahua Technology"
+    ],
+    "stream": "rtsp://CAMERA_IP:554/cam/realmonitor?channel=1&subtype=0",
+    "sub": "rtsp://CAMERA_IP:554/cam/realmonitor?channel=1&subtype=1",
+    "reviewed": "13 October 2026",
+    "sources": [
+      "https://dahuawiki.com/index.php?title=Remote_Access%2FRTSP_via_VLC",
+      "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/datasheetzipfiles/IPC-HDW5442TM-ASE_S3_datasheet_20231201.pdf"
+    ],
+    "models": [
+      {
+        "name": "IPC-HDW5442TM-ASE S3",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://dahuawiki.com/index.php?title=Remote_Access%2FRTSP_via_VLC",
+            "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/datasheetzipfiles/IPC-HDW5442TM-ASE_S3_datasheet_20231201.pdf",
+            "https://www.dahuasecurity.com/products/All-Products/Network-Cameras/WizMind-S-Series/4MP/IPC-HDW5442TM-ASE=S3"
+          ]
+        }
+      },
+      {
+        "name": "IPC-HDW2431T-AS-S2",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://dahuawiki.com/index.php?title=Remote_Access%2FRTSP_via_VLC",
+            "https://dahuasecurity.com/ceen/products/All-Products/Network-Cameras/Lite-Series/4-MP/IPC-HDW2431T-AS-S2"
+          ]
+        }
+      },
+      {
+        "name": "IPC-HFW2431S-S-S2",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://dahuawiki.com/index.php?title=Remote_Access%2FRTSP_via_VLC",
+            "https://www.dahuasecurity.com/ceen/products/All-Products/Network-Cameras/Lite-Series/4-MP/IPC-HFW2431S-S-S2"
+          ]
+        }
+      },
+      {
+        "name": "IPC-HDW2231T-AS-S2",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://dahuawiki.com/index.php?title=Remote_Access%2FRTSP_via_VLC",
+            "https://www.dahuasecurity.com/ceen/products/All-Products/Network-Cameras/Lite-Series/2-MP/IPC-HDW2231T-AS-S2"
+          ]
+        }
+      },
+      {
+        "name": "NVR",
+        "recorder": true,
+        "path": "rtsp://RECORDER_IP:554/cam/realmonitor?channel=CHANNEL&subtype=0",
+        "sub": "rtsp://RECORDER_IP:554/cam/realmonitor?channel=CHANNEL&subtype=1",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "channel"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://dahuawiki.com/index.php?title=Remote_Access%2FRTSP_via_VLC"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "hanwha",
+    "name": "Hanwha Vision",
+    "aliases": [
+      "Wisenet",
+      "Hanwha"
+    ],
+    "stream": "rtsp://CAMERA_IP:554/profilePROFILE_NUMBER/media.smp",
+    "reviewed": "13 October 2026",
+    "sources": [
+      "https://support.hanwhavision.com/hc/en-001/articles/47782445700243-RTSP-URL-Information-for-Hanwha-Devices",
+      "https://hanwhavisionamerica.com/wp-content/uploads/2020/12/DataSheet_QNO-7082R_EN.pdf",
+      "https://www.hanwhavision.com/global/products/product-details/QND-7082R"
+    ],
+    "models": [
+      {
+        "name": "QNO-7082R",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "profile_number"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.hanwhavision.com/hc/en-001/articles/47782445700243-RTSP-URL-Information-for-Hanwha-Devices",
+            "https://www.hanwhavision.com/en/products/camera/network/bullet/qno-7082r/"
+          ]
+        }
+      },
+      {
+        "name": "QND-7082R",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "profile_number"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.hanwhavision.com/hc/en-001/articles/47782445700243-RTSP-URL-Information-for-Hanwha-Devices",
+            "https://www.hanwhavision.com/en/products/camera/network/dome/qnd-7082r/"
+          ]
+        }
+      },
+      {
+        "name": "QNV-7082R",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "profile_number"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.hanwhavision.com/hc/en-001/articles/47782445700243-RTSP-URL-Information-for-Hanwha-Devices",
+            "https://www.hanwhavision.com/en/products/camera/network/dome/qnv-7082r/"
+          ]
+        }
+      },
+      {
+        "name": "QND-8080R",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "profile_number"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.hanwhavision.com/hc/en-001/articles/47782445700243-RTSP-URL-Information-for-Hanwha-Devices",
+            "https://www.hanwhavision.com/en/products/camera/network/dome/qnd-8080r/"
+          ]
+        }
+      },
+      {
+        "name": "QNV-8080R",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "profile_number"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.hanwhavision.com/hc/en-001/articles/47782445700243-RTSP-URL-Information-for-Hanwha-Devices",
+            "https://www.hanwhavision.com/en/products/camera/network/dome/qnv-8080r/"
+          ]
+        }
+      },
+      {
+        "name": "QND-8010R",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "profile_number"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.hanwhavision.com/hc/en-001/articles/47782445700243-RTSP-URL-Information-for-Hanwha-Devices",
+            "https://www.hanwhavision.com/en/products/camera/network/dome/qnd-8010r/"
+          ]
+        }
+      },
+      {
+        "name": "QND-8020R",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "profile_number"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.hanwhavision.com/hc/en-001/articles/47782445700243-RTSP-URL-Information-for-Hanwha-Devices",
+            "https://www.hanwhavision.com/global/products/product-details/QND-8020R"
+          ]
+        }
+      },
+      {
+        "name": "QNV-C8083R",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "profile_number"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.hanwhavision.com/hc/en-001/articles/47782445700243-RTSP-URL-Information-for-Hanwha-Devices",
+            "https://www.hanwhavision.com/en/products/camera/network/dome/qnv-c8083r/"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "foscam",
+    "name": "Foscam",
+    "stream": "rtsp://CAMERA_IP:RTSP_PORT/videoMain",
+    "sub": "rtsp://CAMERA_IP:RTSP_PORT/videoSub",
+    "port": 88,
+    "reviewed": "13 October 2026",
+    "sources": [
+      "https://www.foscam.com/faqs/view.html?id=81",
+      "https://www.foscam.com/R4M.html",
+      "https://www.foscam.com/Uploads/usermanual/2020-05-29/User%20Manual%20for%20R2%20R4%20User%20Manual%20V2.5_English.pdf"
+    ],
+    "models": [
+      {
+        "name": "R2",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.foscam.com/faqs/view.html?id=81",
+            "https://www.foscam.com/R2.html"
+          ]
+        }
+      },
+      {
+        "name": "R4",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.foscam.com/faqs/view.html?id=81",
+            "https://www.foscam.com/R4.html"
+          ]
+        }
+      },
+      {
+        "name": "R4M",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.foscam.com/faqs/view.html?id=81",
+            "https://www.foscam.com/R4M.html"
+          ]
+        }
+      },
+      {
+        "name": "C1",
+        "port": 554,
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.foscam.com/faqs/view.html?id=81",
+            "https://www.foscam.com/C1.html"
+          ]
+        }
+      },
+      {
+        "name": "FI9816P",
+        "port": 554,
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.foscam.com/faqs/view.html?id=81",
+            "https://www.foscam.com/FI9816P.html"
+          ]
+        }
+      },
+      {
+        "name": "FI9800P",
+        "port": 554,
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.foscam.com/faqs/view.html?id=81",
+            "https://www.foscam.com/FI9800P.html"
+          ]
+        }
+      },
+      {
+        "name": "FI9803PV2",
+        "port": 554,
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.foscam.com/faqs/view.html?id=81"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "uniview",
+    "name": "Uniview",
+    "aliases": [
+      "UNV"
+    ],
+    "stream": "rtsp://CAMERA_IP:554/media/video1",
+    "sub": "rtsp://CAMERA_IP:554/media/video2",
+    "reviewed": "13 October 2026",
+    "sources": [
+      "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf"
+    ],
+    "models": [
+      {
+        "name": "IPC3614SR3-DPF28",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf",
+            "https://global.uniview.com/res/201712/27/20171227_1611431_UNV%20IPC3614SR3-DPF28%2836%29%2860%29%204MP%20Network%20IR%20Fixed%20Dome%20Camera%20V2.2_788812_168459_0.pdf"
+          ]
+        }
+      },
+      {
+        "name": "IPC3614SR3-DPF36",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf",
+            "https://global.uniview.com/res/201712/27/20171227_1611431_UNV%20IPC3614SR3-DPF28%2836%29%2860%29%204MP%20Network%20IR%20Fixed%20Dome%20Camera%20V2.2_788812_168459_0.pdf"
+          ]
+        }
+      },
+      {
+        "name": "IPC3614SR3-DPF60",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf",
+            "https://global.uniview.com/res/201712/27/20171227_1611431_UNV%20IPC3614SR3-DPF28%2836%29%2860%29%204MP%20Network%20IR%20Fixed%20Dome%20Camera%20V2.2_788812_168459_0.pdf"
+          ]
+        }
+      },
+      {
+        "name": "IPC3614LE-ADF28K-G",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf",
+            "https://global.uniview.com/res/202108/10/20210810_1814903_UNV%20IPC3614LE-ADF28%2840%29K-G%204MP%20HD%20IR%20Fixed%20Eyeball%20Network%20Camera%20V1.1_898679_168459_0.pdf"
+          ]
+        }
+      },
+      {
+        "name": "IPC3614LE-ADF40K-G",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf",
+            "https://global.uniview.com/res/202108/10/20210810_1814903_UNV%20IPC3614LE-ADF28%2840%29K-G%204MP%20HD%20IR%20Fixed%20Eyeball%20Network%20Camera%20V1.1_898679_168459_0.pdf"
+          ]
+        }
+      },
+      {
+        "name": "IPC3618LE-ADF28K-G",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf",
+            "https://global.uniview.com/res/202403/22/20240322_1900503_UNV%E3%80%90Datasheet%E3%80%91%20IPC3618LE-ADF28%2840%29K-G%204K%20HD%20%20IR%20Fixed%20Eyeball%20Network%20Camera%20Datasheet%20V1.3-EN_956703_168459_0.pdf"
+          ]
+        }
+      },
+      {
+        "name": "NVR",
+        "recorder": true,
+        "path": "rtsp://RECORDER_IP:554/unicast/cCHANNEL/s0/live",
+        "sub": "rtsp://RECORDER_IP:554/unicast/cCHANNEL/s1/live",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "channel"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "eufy",
+    "name": "eufy",
+    "reviewed": "13 October 2026",
+    "sources": [
+      "https://www.eufy.com/products/t8410121?fliter_category=best-seller-app",
+      "https://service.eufy.com/article-description/About-NAS-RTSP?urlName=About-NAS-RTSP"
+    ],
+    "models": [
+      {
+        "name": "IndoorCam E220",
+        "conditional": true,
+        "compatibility": {
+          "rtsp": "conditional",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "app_setup",
+          "app_address",
+          "verify_continuous"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://service.eufy.com/article-description/About-NAS-RTSP?urlName=About-NAS-RTSP"
+          ]
+        }
+      },
+      {
+        "name": "IndoorCam C120",
+        "conditional": true,
+        "compatibility": {
+          "rtsp": "conditional",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "app_setup",
+          "app_address",
+          "verify_continuous"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://service.eufy.com/article-description/About-NAS-RTSP?urlName=About-NAS-RTSP"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "ezviz",
+    "name": "EZVIZ",
+    "stream": "rtsp://CAMERA_IP:554/ch1/main",
+    "reviewed": "13 October 2026",
+    "sources": [
+      "https://support.ezviz.com/faq/article/How-to-set-up-C6N-TY1-TY2-as-a-webcam"
+    ],
+    "models": [
+      {
+        "name": "C6N",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.ezviz.com/faq/article/How-to-set-up-C6N-TY1-TY2-as-a-webcam"
+          ]
+        }
+      },
+      {
+        "name": "TY1",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.ezviz.com/faq/article/How-to-set-up-C6N-TY1-TY2-as-a-webcam"
+          ]
+        }
+      },
+      {
+        "name": "TY2",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "enable_rtsp"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://support.ezviz.com/faq/article/How-to-set-up-C6N-TY1-TY2-as-a-webcam"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "lorex",
+    "name": "Lorex",
+    "stream": "rtsp://CAMERA_IP:554/cam/realmonitor?channel=1&subtype=0",
+    "sub": "rtsp://CAMERA_IP:554/cam/realmonitor?channel=1&subtype=1",
+    "reviewed": "1 November 2026",
+    "sources": [
+      "https://lorex-help.freshdesk.com/support/solutions/articles/72000640829-ip-cameras-using-real-time-streaming-protocol-rtsp-with-your-dvr-nvr"
+    ],
+    "models": [
+      {
+        "name": "NVR and DVR",
+        "recorder": true,
+        "aliases": [
+          "NVR",
+          "DVR"
+        ],
+        "conditional": true,
+        "path": "rtsp://RECORDER_IP:554/cam/realmonitor?channel=CHANNEL&subtype=0",
+        "sub": "rtsp://RECORDER_IP:554/cam/realmonitor?channel=CHANNEL&subtype=1",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "conditional",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "channel",
+          "verify_recorder"
+        ],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://lorex-help.freshdesk.com/support/solutions/articles/72000640829-ip-cameras-using-real-time-streaming-protocol-rtsp-with-your-dvr-nvr"
+          ]
+        }
+      }
+    ],
+    "manualOnly": true
+  },
+  {
+    "slug": "vigi",
+    "name": "TP-Link VIGI",
+    "aliases": [
+      "VIGI"
+    ],
+    "stream": "rtsp://CAMERA_IP:554/stream1",
+    "sub": "rtsp://CAMERA_IP:554/stream2",
+    "reviewed": "1 November 2026",
+    "sources": [
+      "https://www.tp-link.com/us/support/faq/3718/",
+      "https://www.vigi.com/support/faq/4201/",
+      "https://www.tp-link.com/us/support/faq/4677/"
+    ],
+    "models": [
+      {
+        "name": "C230",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/3718/",
+            "https://www.vigi.com/support/faq/4201/",
+            "https://www.vigi.com/in/business-networking/vigi-network-camera/vigi-c230/"
+          ]
+        }
+      },
+      {
+        "name": "C240",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/3718/",
+            "https://www.vigi.com/support/faq/4201/",
+            "https://www.vigi.com/in/business-networking/vigi-network-camera/vigi-c240/"
+          ]
+        }
+      },
+      {
+        "name": "C250",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/3718/",
+            "https://www.vigi.com/support/faq/4201/",
+            "https://www.vigi.com/in/business-networking/vigi-network-camera/vigi-c250/"
+          ]
+        }
+      },
+      {
+        "name": "C330",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/3718/",
+            "https://www.vigi.com/support/faq/4201/",
+            "https://www.vigi.com/in/business-networking/vigi-network-camera/vigi-c330/"
+          ]
+        }
+      },
+      {
+        "name": "C340",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/3718/",
+            "https://www.vigi.com/support/faq/4201/",
+            "https://www.vigi.com/in/business-networking/vigi-network-camera/vigi-c340/"
+          ]
+        }
+      },
+      {
+        "name": "C340-W",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/3718/",
+            "https://www.vigi.com/support/faq/4201/",
+            "https://www.vigi.com/in/business-networking/vigi-network-camera/vigi-c340-w/"
+          ]
+        }
+      },
+      {
+        "name": "C440",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/3718/",
+            "https://www.vigi.com/support/faq/4201/",
+            "https://www.vigi.com/in/business-networking/vigi-network-camera/vigi-c440/"
+          ]
+        }
+      },
+      {
+        "name": "C440-W",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/3718/",
+            "https://www.vigi.com/support/faq/4201/",
+            "https://www.vigi.com/in/business-networking/vigi-network-camera/vigi-c440-w/"
+          ]
+        }
+      },
+      {
+        "name": "C450",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/3718/",
+            "https://www.vigi.com/support/faq/4201/",
+            "https://www.vigi.com/in/business-networking/vigi-network-camera/vigi-c450/"
+          ]
+        }
+      },
+      {
+        "name": "C540",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/3718/",
+            "https://www.vigi.com/support/faq/4201/",
+            "https://www.vigi.com/in/business-networking/vigi-network-camera/vigi-c540/"
+          ]
+        }
+      },
+      {
+        "name": "C540-W",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/3718/",
+            "https://www.vigi.com/support/faq/4201/",
+            "https://www.vigi.com/in/business-networking/vigi-network-camera/vigi-c540-w/"
+          ]
+        }
+      },
+      {
+        "name": "C385",
+        "reviewed": "28 November 2026",
+        "compatibility": {
+          "rtsp": "unknown",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [],
+        "evidence": {
+          "level": "inferred",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/3718/",
+            "https://www.vigi.com/support/faq/4201/",
+            "https://www.vigi.com/in/business-networking/vigi-network-camera/vigi-c385/"
+          ]
+        }
+      },
+      {
+        "name": "NVR",
+        "recorder": true,
+        "path": "rtsp://RECORDER_IP:554/live/CHANNEL/1/avm",
+        "sub": "rtsp://RECORDER_IP:554/live/CHANNEL/2/avm",
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "supported",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "compatible_firmware",
+          "channel"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://www.tp-link.com/us/support/faq/4677/"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "milesight",
+    "name": "Milesight",
+    "stream": "rtsp://CAMERA_IP:554/main",
+    "sub": "rtsp://CAMERA_IP:554/sub",
+    "reviewed": "1 November 2026",
+    "sources": [
+      "https://support.milesight.com/support/solutions/articles/69000859092-rtsp-stream-of-milesight-network-camera-nvr-vms"
+    ],
+    "models": []
+  },
+  {
+    "slug": "wyze",
+    "name": "Wyze",
+    "stream": "rtsp://CAMERA_IP:554/stream0",
+    "reviewed": "28 November 2026",
+    "sources": [
+      "https://forums.wyze.com/t/wyze-firmware-updates-2-2-2026/340669"
+    ],
+    "models": [
+      {
+        "name": "Cam v3",
+        "conditional": true,
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "conditional",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "compatible_firmware",
+          "app_setup",
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://forums.wyze.com/t/wyze-firmware-updates-2-2-2026/340669",
+            "https://www.wyze.com/products/wyze-cam-v3"
+          ]
+        }
+      },
+      {
+        "name": "Cam Pan v3",
+        "conditional": true,
+        "reviewed": "25 December 2026",
+        "compatibility": {
+          "rtsp": "conditional",
+          "onvif": "unknown",
+          "continuous": "unknown"
+        },
+        "requirements": [
+          "compatible_firmware",
+          "app_setup",
+          "camera_account"
+        ],
+        "evidence": {
+          "level": "vendor_documented",
+          "hardwareTested": false,
+          "sources": [
+            "https://forums.wyze.com/t/wyze-firmware-updates-2-2-2026/340669",
+            "https://www.wyze.com/products/wyze-cam-pan"
+          ]
+        }
+      }
+    ],
+    "manualOnly": true
+  },
+  {
+    "slug": "avigilon",
+    "name": "Avigilon",
+    "stream": "rtsp://CAMERA_IP:554/defaultPrimary?streamType=u",
+    "reviewed": "28 November 2026",
+    "sources": [
+      "https://www.avigilon.com/fs/documents/avigilon-camera-web-interface-user-guide-en.pdf"
+    ],
+    "models": []
+  },
+  {
+    "slug": "bosch",
+    "name": "Bosch",
+    "stream": "rtsp://CAMERA_IP:554/?inst=1",
+    "sub": "rtsp://CAMERA_IP:554/?inst=2",
+    "reviewed": "28 November 2026",
+    "sources": [
+      "https://community.boschsecurity.com:443/varuj77995/attachments/varuj77995/bt_community-tkb-video/241/1/RTSP%20usage%20with%20Bosch%20Video%20IP%20Devices.pdf",
+      "https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices"
+    ],
+    "models": []
+  },
+  {
+    "slug": "vivotek",
+    "name": "VIVOTEK",
+    "stream": "rtsp://CAMERA_IP:554/live1s1.sdp",
+    "sub": "rtsp://CAMERA_IP:554/live1s2.sdp",
+    "reviewed": "28 November 2026",
+    "sources": [
+      "https://vivotek.zendesk.com/hc/en-001/articles/4952515434649"
+    ],
+    "models": []
+  },
+  {
+    "slug": "i-pro",
+    "name": "i-PRO",
+    "stream": "rtsp://CAMERA_IP:554/Src/MediaInput/stream_1",
+    "sub": "rtsp://CAMERA_IP:554/Src/MediaInput/stream_2",
+    "reviewed": "28 November 2026",
+    "sources": [
+      "https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models",
+      "https://i-pro.com/products_and_solutions/en/node/124496"
+    ],
+    "models": []
+  },
+  {
+    "slug": "honeywell",
+    "name": "Honeywell",
+    "reviewed": "28 November 2026",
+    "sources": [
+      "https://prod-edam.honeywell.com/content/dam/honeywell-edam/hbt/en-us/documents/manuals-and-guides/user-manuals/HBT-SEC-HSV-30SeriesIPCamera-UG-EN.pdf"
+    ],
+    "models": []
+  },
+  {
+    "slug": "pelco",
+    "name": "Pelco",
+    "stream": "rtsp://CAMERA_IP:554/defaultPrimary?streamType=u",
+    "reviewed": "28 November 2026",
+    "sources": [
+      "https://www.pelco.com/fs/documents/pelco-sarix-multi-enhanced-operationsmanual-en.pdf"
+    ],
+    "models": []
+  },
+  {
+    "slug": "speco",
+    "name": "Speco Technologies",
+    "stream": "rtsp://CAMERA_IP:RTSP_PORT/profile1",
+    "sub": "rtsp://CAMERA_IP:RTSP_PORT/profile2",
+    "port": 9008,
+    "reviewed": "28 November 2026",
+    "sources": [
+      "https://info.specotech.com/rtsp-stream-directly-from-an-ip-camera"
+    ],
+    "models": []
+  },
+  {
+    "slug": "zosi",
+    "name": "ZOSI",
+    "streams": [
+      {
+        "id": "poe",
+        "label": "PoE cameras",
+        "main": "rtsp://CAMERA_IP:554/ucast/11",
+        "sub": "rtsp://CAMERA_IP:554/ucast/12"
+      },
+      {
+        "id": "wifi",
+        "label": "Standalone Wi-Fi cameras",
+        "main": "rtsp://CAMERA_IP:554/video1",
+        "sub": "rtsp://CAMERA_IP:554/video2"
+      }
+    ],
+    "reviewed": "28 November 2026",
+    "sources": [
+      "https://supports.zositech.com/hc/en-us/articles/50660643585177-How-to-View-IPC-Camera-Footage-via-RTSP"
+    ],
+    "models": []
+  }
+]
