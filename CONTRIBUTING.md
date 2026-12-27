@@ -38,7 +38,9 @@ To try a checkout in a separate Go application, add a local replacement in that 
 
 Update `catalog.json` and add a test covering the affected family or model. Include a public manufacturer reference and review date. Distinguish vendor documentation, family inference and specific hardware tests. Record hub, recorder, power or firmware requirements explicitly. Leave unsupported or uncertain stream templates out of automatic setup.
 
-Run `go run ./cmd/hatch-review -all` for an offline review. Only the optional `-links` flag contacts external reference URLs. Inspect changed URLs before enabling it.
+Confirm the exact model and hardware revision in the manufacturer's technical specifications. Check the stream path and port against the matching family guide. An advertised RTSP capability alone cannot establish the exact template, ONVIF status or continuous operation. If the route is uncertain, keep its evidence level at `inferred` even when an individual capability is documented. Store the public source URLs for both checks.
+
+Run `go run ./cmd/hatch-review -summary` to check the totals and `go run ./cmd/hatch-review -all` for an offline review. Update the counts in the README, developer guide and coverage tests in the same change. Only the optional `-links` flag contacts external reference URLs. Inspect changed URLs before enabling it.
 
 ## Pull requests
 

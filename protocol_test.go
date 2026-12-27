@@ -157,12 +157,12 @@ func TestDNSAssociation(t *testing.T) {
 func TestFollowUpBudget(t *testing.T) {
 	b := browser{pending: make(map[uint16]dnsRequest)}
 	for i := range 18 {
-		r := dnsRequest{name: fmt.Sprintf("node-%d.local.", i), typ: dnsmessage.TypeA, peer: peer}
+		r := dnsRequest{name: fmt.Sprintf("node-%d.local.", i), typ: uint16(dnsmessage.TypeA), peer: peer}
 		if b.ask(r) == nil || b.ask(r) != nil || b.truncated {
 			t.Fatal("wrong follow-up count")
 		}
 	}
-	if b.ask(dnsRequest{name: "extra.local.", typ: dnsmessage.TypeA, peer: peer}) != nil || !b.truncated {
+	if b.ask(dnsRequest{name: "extra.local.", typ: uint16(dnsmessage.TypeA), peer: peer}) != nil || !b.truncated {
 		t.Fatal("unbounded DNS-SD follow-ups")
 	}
 }
@@ -192,7 +192,7 @@ func FuzzAdvertisements(f *testing.F) {
 		addr := netip.AddrPortFrom(peer, 5353)
 		a := parseMatches(data, "id", peer)
 		b, _ := parseSSDP(addr, data)
-		d := browser{pending: map[uint16]dnsRequest{1: {name: "_rtsp._tcp.local.", typ: dnsmessage.TypePTR, kind: RTSP}}}
+		d := browser{pending: map[uint16]dnsRequest{1: {name: "_rtsp._tcp.local.", typ: uint16(dnsmessage.TypePTR), kind: RTSP}}}
 		c, _ := d.parse(addr, data)
 		rows := append(append(a, b...), c...)
 		for _, row := range rows {

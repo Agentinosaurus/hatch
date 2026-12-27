@@ -46,6 +46,8 @@ const (
 	ProfileNumber       Requirement = "profile_number"
 	AppSetup            Requirement = "app_setup"
 	AppAddress          Requirement = "app_address"
+	StreamAccessName    Requirement = "stream_access_name"
+	GeneratedURI        Requirement = "generated_uri"
 )
 
 type EvidenceLevel string

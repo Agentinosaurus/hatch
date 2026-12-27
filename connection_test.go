@@ -45,11 +45,21 @@ func TestConnectionCatalog(t *testing.T) {
 					}
 				} else if err != nil || !strings.HasPrefix(plan.Endpoint(), "rtsp://"+host+":") || strings.Contains(plan.Endpoint(), "_IP") || strings.Contains(plan.Endpoint(), "CHANNEL") {
 					t.Errorf("bad template: %s %s %s %v", b.Slug, m.Name, stream, err)
+				} else {
+					want := "documented"
+					if m.Name == "" {
+						want = "explicit"
+					} else if m.Evidence.Level == Inferred {
+						want = "inferred"
+					}
+					if plan.Reason != want {
+						t.Errorf("wrong evidence for %s %s: got %s, want %s", b.Slug, m.Name, plan.Reason, want)
+					}
 				}
 			}
 		}
 	}
-	if count != 129 {
+	if count != 192 {
 		t.Fatal(count)
 	}
 	for _, c := range []struct {
@@ -84,6 +94,9 @@ func TestConnectionCatalog(t *testing.T) {
 		if Diagnose(err) != c.issue || plan.Endpoint() != c.want {
 			t.Errorf("%v got %q %v", c.p, plan.Endpoint(), err)
 		}
+		if err == nil && c.p.Model == "" && plan.Reason != "explicit" {
+			t.Errorf("brand-only selection asserted model support for %s", c.p.Brand)
+		}
 	}
 	if !devices(probeClaims(peer, sampleUUID, "manufacturer/Tapo", "hardware/RLN8-410"))[0].Profile.Ambiguous {
 		t.Fatal("contradictory claims")
@@ -114,7 +127,7 @@ func TestConnectionManual(t *testing.T) {
 
 func testProfiles() []StreamProfile {
 	var b strings.Builder
-	b.WriteString("<s:Envelope>")
+	b.WriteString(profilesStart)
 	for _, v := range []struct {
 		key                 string
 		w, h, rate, bitrate int
@@ -124,7 +137,7 @@ func testProfiles() []StreamProfile {
 	} {
 		fmt.Fprintf(&b, `<trt:Profiles token="%s"><tt:VideoSourceConfiguration><tt:SourceToken>one</tt:SourceToken><tt:Bounds x="0" y="0" width="3840" height="2160"/></tt:VideoSourceConfiguration><tt:VideoEncoderConfiguration><tt:Encoding>H264</tt:Encoding><tt:Resolution><tt:Width>%d</tt:Width><tt:Height>%d</tt:Height></tt:Resolution><tt:RateControl><tt:FrameRateLimit>%d</tt:FrameRateLimit><tt:EncodingInterval>2</tt:EncodingInterval><tt:BitrateLimit>%d</tt:BitrateLimit></tt:RateControl></tt:VideoEncoderConfiguration></trt:Profiles>`, v.key, v.w, v.h, 2*v.rate, v.bitrate)
 	}
-	b.WriteString("</s:Envelope>")
+	b.WriteString(profilesEnd)
 	return ParseProfiles([]byte(b.String()))
 }
 
@@ -228,7 +241,7 @@ func TestPlanVerification(t *testing.T) {
 }
 
 func FuzzProfiles(f *testing.F) {
-	f.Add([]byte(`<Profiles token="a"/>`))
+	f.Add([]byte(profilesStart + `<trt:Profiles token="a"/>` + profilesEnd))
 	f.Add([]byte(`<Envelope><Profiles>`))
 	f.Fuzz(func(t *testing.T, data []byte) {
 		profiles := ParseProfiles(data)

@@ -17,6 +17,7 @@ func TestCatalogueEvidence(t *testing.T) {
 		t.Fatal(err)
 	}
 	seen := map[string]bool{}
+	brandKeys := map[string]string{}
 	counts := map[EvidenceLevel]int{}
 	manual, automatic := 0, 0
 	validURL := func(raw string) {
@@ -30,6 +31,13 @@ func TestCatalogueEvidence(t *testing.T) {
 			t.Error("duplicate brand", b.Slug)
 		}
 		seen[b.Slug] = true
+		for _, name := range append([]string{b.Name, b.Slug}, b.Aliases...) {
+			key := label(name)
+			if owner := brandKeys[key]; key == "" || owner != "" && owner != b.Slug {
+				t.Error("ambiguous brand", b.Slug, name, owner)
+			}
+			brandKeys[key] = b.Slug
+		}
 		if _, err := time.Parse("2 January 2006", b.Reviewed); err != nil {
 			t.Error(err)
 		}
@@ -59,8 +67,11 @@ func TestCatalogueEvidence(t *testing.T) {
 			if len(e.Sources) == 0 || m.Requirements == nil {
 				t.Errorf("missing evidence or requirements %s", m.Name)
 			}
-			for _, u := range e.Sources {
+			for i, u := range e.Sources {
 				validURL(u)
+				if slices.Contains(e.Sources[:i], u) {
+					t.Error("duplicate source", b.Slug, m.Name, u)
+				}
 			}
 			switch e.Level {
 			case Inferred, VendorDocumented, CommunityVerified, HardwareVerified:
@@ -78,9 +89,16 @@ func TestCatalogueEvidence(t *testing.T) {
 					t.Error("bad support", m.Name, s)
 				}
 			}
-			for _, r := range m.Requirements {
+			for i, r := range m.Requirements {
+				if slices.Contains(m.Requirements[:i], r) {
+					t.Error("duplicate requirement", b.Slug, m.Name, r)
+				}
 				switch r {
 				case CameraAccount, EnableRTSP, CompatibleFirmware, HubOrNVR, BatterySessionLimit, VerifyChannel, VerifyContinuous, VerifyRecorder, Channel, ProfileNumber, AppSetup, AppAddress:
+				case StreamAccessName, GeneratedURI:
+					if !m.Conditional || m.Path != "" || m.Sub != "" {
+						t.Error("device-specific URI cannot use a preset", m.Name)
+					}
 				default:
 					t.Error("bad requirement", m.Name, r)
 				}
@@ -111,8 +129,43 @@ func TestCatalogueEvidence(t *testing.T) {
 		}
 	}
 	t.Logf("catalog evidence %v, manual %d, automatic %d", counts, manual, automatic)
-	if manual != 11 || automatic != 38 || counts[Inferred] != 81 || counts[VendorDocumented] != 48 || counts[CommunityVerified]+counts[HardwareVerified] != 0 {
+	if manual != 37 || automatic != 125 || counts[Inferred] != 23 || counts[VendorDocumented] != 169 || counts[CommunityVerified]+counts[HardwareVerified] != 0 {
 		t.Fatal("review changed coverage")
+	}
+}
+
+func TestModelRequirementsAndEvidence(t *testing.T) {
+	for _, tc := range []struct {
+		brand, model     string
+		onvif            Support
+		level            EvidenceLevel
+		manual, eligible bool
+	}{
+		{"Reolink", "D340B", RequiresHub, VendorDocumented, true, false},
+		{"Reolink", "D340W", Supported, VendorDocumented, false, true},
+		{"Reolink", "E321", RequiresHub, VendorDocumented, true, false},
+		{"Reolink", "TrackMix WiFi", Supported, Inferred, false, false},
+		{"Reolink", "RLC-820A", SupportUnknown, VendorDocumented, false, true},
+		{"Tapo", "C216", Supported, VendorDocumented, false, true},
+		{"VIGI", "C230", Supported, VendorDocumented, false, true},
+		{"VIGI", "C445", Supported, VendorDocumented, false, true},
+		{"Foscam", "FI9803P V4", SupportUnknown, VendorDocumented, false, true},
+		{"Foscam", "R4", Supported, Inferred, false, false},
+		{"Uniview", "IPC3618LE-ADF40K-G", Supported, VendorDocumented, false, true},
+		{"Hanwha", "QND-8020R", Supported, VendorDocumented, false, false},
+		{"Axis", "M3085-V", Supported, VendorDocumented, false, true},
+		{"Dahua", "IPC-HFW2431S-S-S2", Supported, VendorDocumented, false, true},
+		{"Hikvision", "DS-2CD2347G2-LU", Supported, VendorDocumented, false, true},
+		{"ANNKE", "C500", Supported, Inferred, false, false},
+		{"Honeywell", "HC30W25R3-12V", SupportUnknown, VendorDocumented, true, false},
+		{"Pelco", "SMLE1-32V5-4H", Supported, VendorDocumented, true, false},
+	} {
+		m, ok := LookupModel(tc.brand, tc.model)
+		p := Profile{Manufacturer: tc.brand, Model: tc.model, Class: Camera, Match: MatchMetadata, Capabilities: []Capability{Stream}}
+		if !ok || m.Compatibility.ONVIF != tc.onvif || m.Evidence.Level != tc.level ||
+			p.RequiresManualSetup() != tc.manual || p.CanPrefill() != tc.eligible {
+			t.Errorf("%s %s: found=%v, %+v, evidence=%s, manual=%t, prefill=%t", tc.brand, tc.model, ok, m.Compatibility, m.Evidence.Level, p.RequiresManualSetup(), p.CanPrefill())
+		}
 	}
 }
 

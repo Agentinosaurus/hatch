@@ -124,10 +124,12 @@ if m, ok := hatch.LookupModel("Reolink", "E1"); ok {
 ```
 
 * `Model.Compatibility` describes RTSP, ONVIF and continuous streaming separately. Keep unknown values visible. A working short stream does not establish continuous operation. Use `Requirements` for localized setup instructions.
-* `Evidence.Level` records the basis for the catalogue entry. This release has 48 vendor-documented entries and 81 inferred from a product family. Neither group has been tested on physical hardware by the maintainers. Reserve `community_verified` and `hardware_verified` for documented tests with a firmware version. Check `Evidence.Sources` before updating an entry.
+* `Evidence.Level` records the basis for the catalogue entry. This release has 169 vendor-documented entries and 23 inferred from a product family. Neither group has been tested on physical hardware by the maintainers. Reserve `community_verified` and `hardware_verified` for documented tests with a firmware version. Check `Evidence.Sources` before updating an entry.
 * `Profile.Match` describes the origin of the device claim. A service label (`label`) can suggest a model for explicit confirmation. Device metadata (`metadata`) can also qualify for prefill. Both can be spoofed. Empty indicates absent or conflicting model information.
-* After the person selects a device, use `p.CanPrefill()` and check for a complete discovery round, an unchanged address and a valid advertised transport and port. At most 38 entries qualify in this release. Ask for explicit selection of inferred templates and any required recorder channel or profile number.
+* After the person selects a device, use `p.CanPrefill()` and check for a complete discovery round, an unchanged address and a valid advertised transport and port. At most 125 entries qualify in this release. Ask for explicit selection of inferred templates and any required recorder channel or profile number.
 * `p.RequiresManualSetup()` flags known limitations. For manual model selection, check `Brand.ManualOnly` and `Model.AllowsPreset()`. Never substitute a generic brand template when either blocks the selected model. Ask for a full address from the app or let the user select the actual hub or recorder. An unknown product may still advertise an independent ONVIF setup service.
+
+The compatibility fields and the stream template answer different questions. For example, a Foscam R4 can support RTSP while its port still needs confirmation. Reolink D340W and D340B have different hub requirements. Preserve the full model suffix. Match recorder aliases to their group, then ask for the camera channel.
 
 ### Reviewing references
 
@@ -135,16 +137,19 @@ if m, ok := hatch.LookupModel("Reolink", "E1"); ok {
 go run ./cmd/hatch-review
 go run ./cmd/hatch-review -all
 go run ./cmd/hatch-review -days 30 -links
+go run ./cmd/hatch-review -summary
 ```
 
-The first command lists reviews due after 90 days as JSON. The second includes every entry. Only the optional `-links` flag sends HTTPS HEAD requests, once per distinct source in the report. Review redirects and failures by hand. A reachable page may have changed content, and some sites reject HEAD. The command never edits the catalogue or runs during discovery.
+The first command lists reviews due after 90 days as JSON. The second includes every entry. Only the optional `-links` flag sends HTTPS HEAD requests, once per distinct source in the report. Review redirects and failures by hand. The statuses `head_404` and `head_410` replace `missing` and describe only the response to HEAD. Some vendors reject HEAD on working product pages. A reachable page can also change content. The command never edits the catalogue or runs during discovery.
+
+The offline `-summary` report counts model entries and groups by brand, evidence level, RTSP and ONVIF status. It also reports the number of unique references. `prefillEligible` assumes exact camera metadata and a matching advertised transport. `manualOnly` counts entries that require manual setup. The remaining entries include recorders, profiles requiring a number, and inferred templates that need explicit selection. These counts describe the catalogue, not the percentage of working cameras.
 
 ## Smart Connection
 
 `Resolve` prepares a single connection plan without opening a socket. Provide exactly one input. The calling application handles permissions, credentials, TLS, redirects and media transport.
 
-* **Catalogue**. Use `Catalog()` to build a picker. The 24 families cover 129 named models and groups. Consult each entry's sources and review date in [catalog.json](../catalog.json). A declared template is a starting point. Hardware and firmware can differ. Pass the selected brand slug, exact model, private IPv4 address and advertised scheme and port. Recorder templates require a positive channel. For brands with multiple stream families, pass the selected `Streams` entry's ID as `Preset.Variant`. Conditional models and missing templates require manual confirmation outside the resolver.
-* **ONVIF**. Pass a bounded GetProfiles response to `ParseProfiles` (maximum 2 MiB and 256 profiles). Put the user's chosen original first. The default is the first returned profile. The host resolves only `Plan.ProfileToken()` through the selected device's media service. Duplicate or blank profile tokens prevent selection.
+* **Catalogue**. Use `Catalog()` to build a picker. The 24 families cover 192 named models and groups. Consult each entry's sources and review date in [catalog.json](../catalog.json). A declared template is a starting point. Hardware and firmware can differ. Pass the selected brand slug, exact model, private IPv4 address and advertised scheme and port. Recorder templates require a positive channel. For brands with multiple stream families, pass the selected `Streams` entry's ID as `Preset.Variant`. Conditional models and missing templates require manual confirmation outside the resolver. For example, a Honeywell 30 Series camera uses a configured stream access name. For Pelco Sarix Multi Enhanced cameras, copy the generated unicast URI from the camera.
+* **ONVIF**. Pass a SOAP 1.2 response or an extracted, namespace-qualified Media 1 `GetProfilesResponse` to `ParseProfiles` (maximum 2 MiB and 256 profiles). Preserve namespace declarations when extracting XML. Unqualified wrappers and conflicting singleton fields are rejected. Only direct Media `Profiles` children supply candidates. Put the user's chosen original first. The default is the first returned profile. The host resolves only `Plan.ProfileToken()` through the selected device's media service. Duplicate or blank profile tokens prevent selection.
 * **Manual**. Pass a user-supplied RTSP(S) or HTTP(S) URL. The resolver checks syntax. The host must authorize the actual destination at connection time.
 
 ```go
@@ -161,6 +166,8 @@ if err != nil {
 chosen, report, err := plan.Verify(ctx, sample)
 ```
 
+Catalogue decisions use `Reason` to describe the selected template. A documented model gives `documented`, a family estimate gives `inferred`, and an explicit brand or variant without a model gives `explicit`. Check `Method` as manual URLs also have reason `explicit`. These values do not establish that the camera returned video.
+
 The host supplies `sample(ctx context.Context, plan hatch.Plan) (media.Report, error)`. Honor the context, return typed issues for known failures and keep network errors private. A decoded video frame passes verification. Use `chosen.Decision` for the method, policy and reason and `hatch.Diagnose(err)` for a closed diagnostic code. See [the executable examples](../example_test.go).
 
 ### Selecting an ONVIF profile
@@ -175,7 +182,7 @@ The host supplies `sample(ctx context.Context, plan hatch.Plan) (media.Report, e
 | `AIAnalysis` | Favor detail up to Full HD, then lower decode load for sampled frames. |
 | `LivePreview` | Prefer higher frame rates up to 60 fps. |
 
-Every alternative must match the source token, crop bounds and aspect ratio (2% tolerance), with at least 1280 × 720 or its portrait equivalent and 5 fps. By default the codec must match. `StreamPolicy.PreferCodec` can prioritize another known codec. Set `MinWidth`, `MinHeight` and `MinFPS` for hard floors, including on fallback. Missing comparison data normally retains the original. These policies use advertised metadata. Measure actual playback separately.
+Every alternative must match the source token, crop bounds, view mode, fixed rotation and aspect ratio (2% tolerance), with at least 1280 × 720 or its portrait equivalent and 5 fps. By default the codec must match. `StreamPolicy.PreferCodec` can prioritize another known codec. Set `MinWidth`, `MinHeight` and `MinFPS` for hard floors, including on fallback. A changing rotation (`AUTO`), unrecognized rotation, or a rotation reported by just one profile prevents pairing. If neither profile declares orientation, there is no guarantee of physical alignment. Verify the actual views before applying shared masks. Missing comparison data normally retains the original. These policies use advertised metadata. Measure actual playback separately.
 
 `Verify` can attempt the original once when a selected alternative has a missing profile, no video, audio only or undecodable video. Authentication, timeout, transport trust, destination and unknown errors stop immediately. There is no password retry, path guessing or background monitoring.
 
@@ -266,6 +273,8 @@ Hatch uses up to 8 eligible interface addresses, with one goroutine and UDP sock
 Discovery uses private IPv4 addresses on active multicast-capable interfaces, excluding loopback and point-to-point interfaces. Virtual adapters can qualify. Use the interface allowlist when network selection matters. Hatch sends only service-specific multicast requests, never a subnet sweep. Discovery has no background listeners after a call. It never authenticates, downloads descriptions or opens streams. The optional `device` subpackage performs separate user-selected network operations. `Options{IncludeIoT:true}` adds Shelly and Home Assistant service questions on the existing mDNS worker.
 
 Responses must come from another private address on the selected prefix. ONVIF replies must match the request ID. DNS-SD uses legacy unicast responses with a matching ID and question, and checks the advertised host against the sender. SSDP checks the service type and USN. HTTP(S) URLs must name the responding IPv4 address directly, without user information, queries or fragments. These filters cannot authenticate a sender.
+
+Hatch preserves UTF-8 service names and literal dots inside an instance label through SRV and address follow-ups. A matching truncated reply marks the round incomplete. Different ports for the same stream transport at one address suppress prefill and recovery, including when the claims arrive in different packets. RTSP and RTSPS can coexist.
 
 For matching DNS-SD instances the parser considers up to 24 fields in a TXT record of at most 768 bytes. It recognizes only manufacturer, vendor, brand, model, product, server and UUID hints. These keys are best-effort vendor conventions. TXT never supplies a stream path or credentials. Hatch does not request TXT separately or fetch UPnP descriptions.
 

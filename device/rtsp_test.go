@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/binary"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -164,6 +165,38 @@ func loopRT(t *testing.T, bad string, video ...*rtp.Packet) (*peerRT, Options) {
 	t.Cleanup(func() { l.Close(); wg.Wait() })
 	return p, testOptions(l.Addr().String())
 }
+func TestAudioOpenNative(t *testing.T) {
+	p, opts := loopRT(t, "")
+	ctx, cancel := context.WithTimeout(t.Context(), 4*time.Second)
+	defer cancel()
+	c, err := Connect(ctx, targetRT, opts)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if (Audio{}).Open(ctx, nil) != ErrUnsupported || c.Audio.Open(ctx, nil) != hatch.InvalidSource || c.Audio.Listen(ctx, nil) != hatch.InvalidSource {
+		t.Fatal("capability or consumer check")
+	}
+	if p.plays.Load() != 0 {
+		t.Fatal("unexpected playback")
+	}
+	stop := errors.New("stop after one native packet")
+	var got Packet
+	err = c.Audio.Open(ctx, func(pkt Packet) error {
+		got = pkt
+		return stop
+	})
+	if err != stop || p.plays.Load() != 1 || <-p.track != "mic" || got.Codec != "PCMU" ||
+		got.Clock != 8000 || got.Sequence != 1 || got.Timestamp != 1000 || !got.Marker || !bytes.Equal(got.Data, bytes.Repeat([]byte{255}, 160)) {
+		t.Fatal("native timing or payload changed", err)
+	}
+	got.Data = []byte("synthetic microphone payload")
+	raw, err := json.Marshal(got)
+	if err != nil || bytes.Contains(raw, []byte("Data")) || fmt.Sprint(got) != "[RTP packet]" || fmt.Sprintf("%#v", got) != "[RTP packet]" ||
+		fmt.Sprint(c) != "[device]" || fmt.Sprintf("%#v", c) != "[device]" {
+		t.Fatal("packet or client leaked into formatted output")
+	}
+}
+
 func TestRTSPTracks(t *testing.T) {
 	p, opts := loopRT(t, "")
 	ctx, cancel := context.WithTimeout(t.Context(), 4*time.Second)

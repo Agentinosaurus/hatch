@@ -4,17 +4,18 @@ import (
 	"crypto/rand"
 	"encoding/binary"
 	"net/netip"
+	"slices"
 	"strconv"
 	"strings"
 
-	"golang.org/x/net/dns/dnsmessage"
+	"github.com/miekg/dns"
 )
 
 // Legacy unicast replies (RFC 6762 §6.7) avoid taking over the host's
 // shared mDNS port. The only follow-ups are SRV and A for the same peer.
 type dnsRequest struct {
 	name     string
-	typ      dnsmessage.Type
+	typ      uint16
 	peer     netip.Addr
 	instance string
 	port     uint16
@@ -92,12 +93,9 @@ func (b *browser) ask(r dnsRequest) []byte {
 		rand.Read(key[:])
 		id = binary.BigEndian.Uint16(key[:])
 	}
-	name, err := dnsmessage.NewName(r.name)
-	if err != nil {
-		return nil
-	}
-	question := dnsmessage.Question{Name: name, Type: r.typ, Class: dnsmessage.ClassINET}
-	m := dnsmessage.Message{Header: dnsmessage.Header{ID: id}, Questions: []dnsmessage.Question{question}}
+	// Keep DNS presentation escapes in the pending request so a literal
+	// period stays in the same label on subsequent SRV and A questions.
+	m := dns.Msg{MsgHdr: dns.MsgHdr{Id: id}, Question: []dns.Question{{Name: r.name, Qtype: r.typ, Qclass: dns.ClassINET}}}
 	raw, err := m.Pack()
 	if err != nil {
 		return nil
@@ -118,7 +116,7 @@ func serviceQuery(iot bool) query {
 		kinds = append(kinds, ShellyRPC, HomeAssistant)
 	}
 	for _, kind := range kinds {
-		packets = append(packets, b.ask(dnsRequest{name: "_" + string(kind) + "._tcp.local.", typ: dnsmessage.TypePTR, kind: kind}))
+		packets = append(packets, b.ask(dnsRequest{name: "_" + string(kind) + "._tcp.local.", typ: dns.TypePTR, kind: kind}))
 	}
 	return query{destination: netip.MustParseAddrPort("224.0.0.251:5353"), packets: packets, parse: b.parse, truncated: &b.truncated}
 }
@@ -129,107 +127,100 @@ type dnsService struct {
 }
 type dnsRecords struct {
 	names    []string
-	services map[string]dnsService
+	services map[string][]dnsService
 	hosts    map[string]bool
 	metadata map[string]dnsMetadata
 }
 
-// The declared counts are untrusted. Parse a bounded number of records
-// and only use TXT belonging to the matching service instance.
-func records(p *dnsmessage.Parser, r dnsRequest, peer netip.Addr) (dnsRecords, bool) {
+// Validate the full question before treating the TC bit or an exhausted
+// record budget as a partial round. Unrelated traffic cannot affect the result.
+func (b *browser) answer(from netip.AddrPort, data []byte) (dnsRequest, dnsRecords, bool) {
 	var rr dnsRecords
-	rr.services = make(map[string]dnsService)
+	if from.Port() != 5353 || len(data) < 12 || len(data) > maxPacket {
+		return dnsRequest{}, rr, false
+	}
+	u16 := func(off int) uint16 { return binary.BigEndian.Uint16(data[off:]) }
+	r, ok := b.pending[u16(0)]
+	flags := u16(2)
+	// QR=response, opcode=QUERY, RCODE=success and one question.
+	if !ok || (r.peer.IsValid() && r.peer != from.Addr()) || flags&0xf80f != 0x8000 || u16(4) != 1 {
+		return r, rr, false
+	}
+	name, off, err := dns.UnpackDomainName(data, 12)
+	if err != nil || off+4 > len(data) || !strings.EqualFold(name, r.name) || u16(off) != r.typ || u16(off+2) != dns.ClassINET {
+		return r, rr, false
+	}
+	off += 4
+	count := int(u16(6)) + int(u16(8)) + int(u16(10))
+	if flags&0x0200 != 0 || count > 96 {
+		b.truncated = true
+		return r, rr, false
+	}
+	rr.services = make(map[string][]dnsService)
 	rr.hosts = make(map[string]bool)
 	rr.metadata = make(map[string]dnsMetadata)
-	count := 0
-	for _, section := range []struct {
-		header func() (dnsmessage.ResourceHeader, error)
-		skip   func() error
-	}{{p.AnswerHeader, p.SkipAnswer}, {p.AuthorityHeader, p.SkipAuthority}, {p.AdditionalHeader, p.SkipAdditional}} {
-		for {
-			h, err := section.header()
-			if err == dnsmessage.ErrSectionDone {
-				break
+	for range count {
+		record, next, err := dns.UnpackRR(data, off)
+		if err != nil || record == nil || next <= off || next > len(data) {
+			return r, rr, false
+		}
+		off = next
+		h := record.Header()
+		if h.Class&0x7fff != dns.ClassINET || h.Ttl == 0 {
+			continue
+		}
+		key := dns.CanonicalName(h.Name)
+		switch v := record.(type) {
+		case *dns.PTR:
+			if r.typ != dns.TypePTR || key != r.name {
+				continue
 			}
-			count++
-			if err != nil || count > 96 {
-				return rr, false
+			// A DNS-SD instance is exactly one label, not a dot-delimited path.
+			i, end := dns.NextLabel(v.Ptr, 0)
+			if !end && strings.EqualFold(v.Ptr[i:], r.name) && !slices.Contains(rr.names, v.Ptr) {
+				rr.names = append(rr.names, v.Ptr)
 			}
-			name := strings.ToLower(h.Name.String())
-			switch {
-			case h.Class&0x7fff != dnsmessage.ClassINET || h.TTL == 0:
-				if section.skip() != nil {
-					return rr, false
-				}
-			case h.Type == dnsmessage.TypePTR && r.typ == dnsmessage.TypePTR && name == r.name:
-				v, e := p.PTRResource()
-				if e != nil {
-					return rr, false
-				}
-				instance := v.PTR.String()
-				if strings.HasSuffix(strings.ToLower(instance), "."+r.name) && len(instance) > len(r.name)+1 {
-					rr.names = append(rr.names, instance)
-				}
-			case h.Type == dnsmessage.TypeTXT && h.Length <= 768 && strings.HasSuffix(name, "._"+string(r.kind)+"._tcp.local."):
-				v, e := p.TXTResource()
-				if e != nil {
-					return rr, false
-				}
-				m := dnsClaims(v.TXT)
-				if prev, ok := rr.metadata[name]; ok && prev != m {
-					m = dnsMetadata{conflict: true}
-				}
-				rr.metadata[name] = m
-			case h.Type == dnsmessage.TypeSRV:
-				v, e := p.SRVResource()
-				if e != nil {
-					return rr, false
-				}
-				target := strings.ToLower(v.Target.String())
-				if v.Port != 0 && strings.HasSuffix(target, ".local.") {
-					rr.services[name] = dnsService{target, v.Port}
-				}
-			case h.Type == dnsmessage.TypeA:
-				v, e := p.AResource()
-				if e != nil {
-					return rr, false
-				}
-				rr.hosts[name] = rr.hosts[name] || netip.AddrFrom4(v.A) == peer
-			default:
-				if section.skip() != nil {
-					return rr, false
-				}
+		case *dns.TXT:
+			if h.Rdlength > 768 || !dns.IsSubDomain("_"+string(r.kind)+"._tcp.local.", key) {
+				continue
+			}
+			m := dnsClaims(v.Txt)
+			if prev, seen := rr.metadata[key]; seen && prev != m {
+				m = dnsMetadata{conflict: true}
+			}
+			rr.metadata[key] = m
+		case *dns.SRV:
+			target := dns.CanonicalName(v.Target)
+			service := dnsService{target, v.Port}
+			if v.Port != 0 && target != "local." && dns.IsSubDomain("local.", target) && !slices.Contains(rr.services[key], service) {
+				rr.services[key] = append(rr.services[key], service)
+			}
+		case *dns.A:
+			if ip, ok := netip.AddrFromSlice(v.A); ok {
+				rr.hosts[key] = rr.hosts[key] || ip.Unmap() == from.Addr()
 			}
 		}
 	}
-	return rr, true
+	return r, rr, off == len(data)
+}
+
+// Convert the escaped DNS presentation form to the actual UTF-8 bytes only
+// for display and catalogue lookup. Never reconstruct queries from this label.
+func instanceLabel(instance string) string {
+	var wire [255]byte
+	n, err := dns.PackDomainName(instance, wire[:], 0, nil, false)
+	if err != nil || n < 2 || int(wire[0])+1 >= n {
+		return ""
+	}
+	return string(wire[1 : 1+int(wire[0])])
 }
 
 func (b *browser) parse(from netip.AddrPort, data []byte) ([]sighting, [][]byte) {
-	if from.Port() != 5353 || len(data) > maxPacket {
-		return nil, nil
-	}
-	var p dnsmessage.Parser
-	h, err := p.Start(data)
-	if err != nil || !h.Response || h.Truncated || h.OpCode != 0 || h.RCode != dnsmessage.RCodeSuccess {
-		return nil, nil
-	}
-	r, ok := b.pending[h.ID]
-	peer := from.Addr()
-	if !ok || r.peer.IsValid() && r.peer != peer {
-		return nil, nil
-	}
-	q, err := p.Question()
-	if err != nil || q.Type != r.typ || q.Class != dnsmessage.ClassINET || !strings.EqualFold(q.Name.String(), r.name) {
-		return nil, nil
-	}
-	if _, err = p.Question(); err != dnsmessage.ErrSectionDone {
-		return nil, nil
-	}
-	rr, ok := records(&p, r, peer)
+	r, rr, ok := b.answer(from, data)
 	if !ok {
 		return nil, nil
 	}
+	peer := from.Addr()
 	var found []sighting
 	var follow [][]byte
 	ask := func(next dnsRequest) {
@@ -237,12 +228,12 @@ func (b *browser) parse(from netip.AddrPort, data []byte) ([]sighting, [][]byte)
 			follow = append(follow, packet)
 		}
 	}
-	if r.typ != dnsmessage.TypePTR {
+	if r.typ != dns.TypePTR {
 		rr.names = []string{r.instance}
 	}
 	for _, instance := range rr.names {
-		key := strings.ToLower(instance)
-		label, _, _ := strings.Cut(instance, ".")
+		key := dns.CanonicalName(instance)
+		label := instanceLabel(instance)
 		f := facts{uuid: r.metadata.uuid, product: r.metadata.product, conflict: r.metadata.conflict}
 		if m, ok := rr.metadata[key]; ok {
 			f.include(m.product)
@@ -255,21 +246,22 @@ func (b *browser) parse(from netip.AddrPort, data []byte) ([]sighting, [][]byte)
 			}
 		}
 		meta := dnsMetadata{f.product, f.uuid, f.conflict}
-		srv, known := rr.services[key]
-		if r.typ == dnsmessage.TypeA {
-			srv = dnsService{r.name, r.port}
-		} else if !known {
-			if r.typ == dnsmessage.TypePTR {
-				ask(dnsRequest{name: key, typ: dnsmessage.TypeSRV, peer: peer, instance: instance, kind: r.kind, metadata: meta})
+		services := rr.services[key]
+		if r.typ == dns.TypeA {
+			expected := dnsService{r.name, r.port}
+			if len(services) > 1 || len(services) == 1 && services[0] != expected {
+				f.conflict = true
+			}
+			services = []dnsService{expected}
+		} else if len(services) == 0 {
+			if r.typ == dns.TypePTR {
+				ask(dnsRequest{name: instance, typ: dns.TypeSRV, peer: peer, instance: instance, kind: r.kind, metadata: meta})
 			}
 			continue
 		}
-		if valid, announced := rr.hosts[srv.target]; !valid {
-			if !announced && r.typ != dnsmessage.TypeA {
-				ask(dnsRequest{name: srv.target, typ: dnsmessage.TypeA, peer: peer, instance: instance, kind: r.kind, port: srv.port, metadata: meta})
-			}
-			continue
-		}
+		// Never pick the last SRV record by wire order. Preserve only
+		// locally corroborated endpoints and withhold automatic choices.
+		f.conflict = f.conflict || len(services) > 1
 		if f.model == "" {
 			f.include(recognize(f.brand, "", label))
 		}
@@ -284,8 +276,16 @@ func (b *browser) parse(from netip.AddrPort, data []byte) ([]sighting, [][]byte)
 			// not prove support for TLS. Treat this URL as a hint only.
 			scheme = "https"
 		}
-		endpoint := scheme + "://" + peer.String() + ":" + strconv.Itoa(int(srv.port))
-		found = append(found, sighting{addr: peer, name: cleanName(label), service: Service{MDNS, r.kind, endpoint}, facts: f})
+		for _, srv := range services {
+			if valid, announced := rr.hosts[srv.target]; !valid {
+				if !announced && !f.conflict && r.typ != dns.TypeA {
+					ask(dnsRequest{name: srv.target, typ: dns.TypeA, peer: peer, instance: instance, kind: r.kind, port: srv.port, metadata: meta})
+				}
+				continue
+			}
+			endpoint := scheme + "://" + peer.String() + ":" + strconv.Itoa(int(srv.port))
+			found = append(found, sighting{addr: peer, name: cleanName(label), service: Service{MDNS, r.kind, endpoint}, facts: f})
+		}
 	}
 	return found, follow
 }

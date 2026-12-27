@@ -124,8 +124,10 @@ func inspect(client *http.Client, raw string) string {
 		return "reachable"
 	case response.StatusCode >= 300 && response.StatusCode < 400:
 		return "redirect"
-	case response.StatusCode == 404 || response.StatusCode == 410:
-		return "missing"
+	case response.StatusCode == http.StatusNotFound, response.StatusCode == http.StatusGone:
+		// Some vendors return 404 on HEAD for live product pages. Report
+		// the observation without declaring the reference dead.
+		return fmt.Sprintf("head_%d", response.StatusCode)
 	default:
 		return "unconfirmed"
 	}
@@ -135,10 +137,18 @@ func main() {
 	days := flag.Int("days", 90, "review interval in days")
 	all := flag.Bool("all", false, "include entries not yet due")
 	links := flag.Bool("links", false, "issue one HTTPS HEAD per distinct reference in the report")
+	summary := flag.Bool("summary", false, "show offline catalogue coverage, independent of review dates")
 	flag.Parse()
-	if *days < 1 || *days > 3650 || flag.NArg() != 0 {
+	if *days < 1 || *days > 3650 || flag.NArg() != 0 || *summary && flag.NFlag() != 1 {
 		flag.Usage()
 		os.Exit(2)
+	}
+	if *summary {
+		if err := json.NewEncoder(os.Stdout).Encode(coverage()); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		return
 	}
 	var check func(string) string
 	if *links {

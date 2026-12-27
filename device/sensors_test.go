@@ -53,7 +53,11 @@ func TestLocalRPC(t *testing.T) {
 				t.Error("wrong setting")
 			}
 			written.Add(1)
-			fmt.Fprint(w, `{"id":1,"result":{"was_on":false}}`)
+			if req.Method == "Light.Set" {
+				fmt.Fprint(w, `{"id":1,"params":null}`)
+			} else {
+				fmt.Fprint(w, `{"id":1,"result":{"was_on":false}}`)
+			}
 		default:
 			t.Error(req.Method)
 		}
@@ -96,6 +100,65 @@ func TestLocalRPC(t *testing.T) {
 	}
 	if c.Shelly.Subscribe(ctx, time.Millisecond, func(State) error { return nil }) != hatch.InvalidSource {
 		t.Fatal("unbounded polling")
+	}
+	before := queries.Load()
+	state, err := ReadState(ctx, target, opts)
+	if err != nil || state.ObservedAt.IsZero() || len(state.Shelly) != 5 || state.HomeAssistant != nil || queries.Load() != before+1 || written.Load() != 2 {
+		t.Fatal("one-shot read must use exactly one status result and never write", err)
+	}
+	canceled, cancel := context.WithCancel(ctx)
+	cancel()
+	if _, err := ReadState(canceled, target, opts); err != context.Canceled || queries.Load() != before+1 {
+		t.Fatal("canceled read contacted the sensor")
+	}
+	if _, err := ReadState(ctx, Target{Stream: targetRT.Stream}, opts); err != hatch.InvalidSource {
+		t.Fatal("one-shot read accepted a camera")
+	}
+}
+
+func TestShellyWriteAcknowledgement(t *testing.T) {
+	for _, tc := range []struct {
+		key, body string
+		want      error
+	}{
+		{"light:1", `{"id":1,"params":null}`, nil},
+		{"light:1", `{"id":1,"result":null}`, nil},
+		{"light:1", `{"id":1,"result":{"was_on":true}}`, nil},
+		{"light:1", `{"id":1}`, ErrMalformed},
+		{"light:1", `{"id":2,"result":null}`, ErrMalformed},
+		{"light:1", `{"id":1,"method":"NotifyStatus","params":null}`, ErrMalformed},
+		{"light:1", `{"id":1,"method":null,"params":null}`, ErrMalformed},
+		{"light:1", `{"id":1,"method":"","result":null}`, ErrMalformed},
+		{"light:1", `{"id":1,"error":{"code":403},"result":null}`, hatch.Rejected},
+		{"light:1", `{"id":1,"params":null,"result":{}}`, ErrMalformed},
+		{"light:1", `{"id":1,"result":{}}`, ErrMalformed},
+		{"switch:0", `{"id":1,"result":null}`, ErrMalformed},
+		{"switch:0", `{"id":1,"params":null}`, ErrMalformed},
+		{"switch:0", `{"id":1,"result":{"was_on":false}}`, nil},
+	} {
+		var writes atomic.Int32
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			var request struct{ Method string }
+			if json.NewDecoder(r.Body).Decode(&request) != nil {
+				t.Error("bad request")
+			}
+			if request.Method == "Shelly.GetStatus" {
+				fmt.Fprint(w, `{"id":1,"result":`+sensors+`}`)
+				return
+			}
+			writes.Add(1)
+			fmt.Fprint(w, tc.body)
+		}))
+		opts := testOptions(srv.Listener.Addr().String())
+		opts.AllowSwitch = true
+		c, err := Connect(t.Context(), Target{Shelly: Endpoint{URL: origin}}, opts)
+		if err == nil {
+			err = c.Shelly.Set(t.Context(), tc.key, false)
+		}
+		srv.Close()
+		if err != tc.want || writes.Load() != 1 {
+			t.Errorf("%s %s: error %v, writes %d", tc.key, tc.body, err, writes.Load())
+		}
 	}
 }
 
@@ -144,6 +207,10 @@ func TestHomeAssistant(t *testing.T) {
 	})
 	if e != context.Canceled || calls.Load() != 2 {
 		t.Fatal(e)
+	}
+	state, err := ReadState(ctx, target, opts)
+	if err != nil || calls.Load() != 3 || state.HomeAssistant == nil || state.HomeAssistant.State != "unavailable" || len(state.Shelly) != 0 {
+		t.Fatal("one-shot Home Assistant read lost state or repeated the request", err)
 	}
 }
 

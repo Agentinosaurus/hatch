@@ -6,6 +6,7 @@ require (
 	github.com/bluenviron/gortsplib/v5 v5.8.0
 	github.com/bluenviron/mediacommon/v2 v2.11.0
 	github.com/icholy/digest v1.2.1
+	github.com/miekg/dns v1.1.74
 	github.com/pion/rtp v1.10.6
 	golang.org/x/net v0.65.0
 )

@@ -53,10 +53,12 @@ func (s Shelly) rpc(ctx context.Context, method string, params any) (json.RawMes
 	}
 	var res struct {
 		ID     int
+		Method json.RawMessage
+		Params json.RawMessage
 		Result json.RawMessage
 		Error  *struct{ Code int }
 	}
-	if json.Unmarshal(b, &res) != nil || res.ID != 1 {
+	if json.Unmarshal(b, &res) != nil || res.ID != 1 || len(res.Method) != 0 {
 		return nil, ErrMalformed
 	}
 	if res.Error != nil {
@@ -65,7 +67,14 @@ func (s Shelly) rpc(ctx context.Context, method string, params any) (json.RawMes
 		}
 		return nil, ErrUnsupported
 	}
-	if len(res.Result) == 0 || res.Result[0] != '{' {
+	// Light.Set has no return value. The manufacturer's HTTP RPC example
+	// puts the explicit null in params instead of result. An absent reply,
+	// a mismatched id or a null for a different method is not an ACK.
+	if method == "Light.Set" && (len(res.Params) == 0 && string(res.Result) == "null" ||
+		len(res.Result) == 0 && string(res.Params) == "null") {
+		return nil, nil
+	}
+	if len(res.Params) != 0 || len(res.Result) == 0 || res.Result[0] != '{' {
 		return nil, ErrMalformed
 	}
 	return res.Result, nil
@@ -153,6 +162,9 @@ func (s Shelly) Set(ctx context.Context, key string, on bool) error {
 	result, e := s.rpc(ctx, method, map[string]any{"id": id, "on": on})
 	if e != nil {
 		return e
+	}
+	if kind == "light" && result == nil {
+		return nil
 	}
 	var reply struct {
 		WasOn *bool `json:"was_on"`

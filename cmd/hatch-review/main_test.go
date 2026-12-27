@@ -29,6 +29,26 @@ func TestReview(t *testing.T) {
 	}
 }
 
+func TestOfflineSummary(t *testing.T) {
+	r := coverage()
+	var entries, eligible, manual int
+	for slug, b := range r.Brands {
+		if b.Evidence == nil || b.RTSP == nil || b.ONVIF == nil {
+			t.Fatalf("%s: empty histograms must be objects", slug)
+		}
+		entries += b.Entries
+		eligible += b.Prefill
+		manual += b.Manual
+	}
+	if entries == 0 || entries != r.Total.Entries || eligible != r.Total.Prefill || manual != r.Total.Manual || r.References == 0 {
+		t.Fatal(r.Total)
+	}
+	if r.Brands["reolink"].RTSP[hatch.RequiresHub] == 0 || r.Brands["hanwha"].Prefill != 0 ||
+		r.Brands["foscam"].Evidence[hatch.Inferred] == 0 || r.Brands["vigi"].Recorders != 1 {
+		t.Fatal("lost distinctions between capabilities, templates and prefill")
+	}
+}
+
 type fakeTransport func(*http.Request) (*http.Response, error)
 
 func (f fakeTransport) RoundTrip(req *http.Request) (*http.Response, error) { return f(req) }
@@ -52,13 +72,13 @@ func TestLinkReview(t *testing.T) {
 	if inspect(client, "http://example.invalid") != "invalid" || inspect(client, "https://user@example") != "invalid" || calls != 0 {
 		t.Fatal("unexpected request")
 	}
-	for code, want := range map[int]string{200: "reachable", 302: "redirect", 404: "missing", 405: "unconfirmed"} {
+	for code, want := range map[int]string{200: "reachable", 302: "redirect", 404: "head_404", 410: "head_410", 405: "unconfirmed"} {
 		status = code
 		if got := inspect(client, "https://example.invalid"); got != want {
 			t.Fatal(code, got)
 		}
 	}
-	if calls != 4 {
+	if calls != 5 {
 		t.Fatal(calls)
 	}
 }

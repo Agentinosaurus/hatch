@@ -44,7 +44,7 @@ E1 requires_hub
 E1 Pro supported
 ```
 
-The catalogue covers 24 product families and 129 model entries and groups. It records vendor sources and distinguishes documented support from family-level estimates. Firmware and hardware revisions can affect actual support. Check the [evidence levels](docs/guide.md#catalogue-reliability) before offering automatic setup.
+The catalogue covers 24 product families and 192 model entries and groups. It records vendor sources and distinguishes documented support from family-level estimates. Firmware and hardware revisions can affect actual support. Check the [evidence levels](docs/guide.md#catalogue-reliability) before offering automatic setup.
 
 ### Discover devices
 

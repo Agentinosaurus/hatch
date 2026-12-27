@@ -207,7 +207,16 @@ func Resolve(ctx context.Context, r Request) (Plan, error) {
 		if err != nil {
 			return Plan{}, err
 		}
-		return Plan{Decision: Decision{"catalog", Original, "documented"}, endpoint: endpoint}, nil
+		// A documented family URL is not evidence that every model exposes it.
+		// A brand or variant chosen without a model is an explicit template.
+		reason := "explicit"
+		if r.Preset.Model != "" {
+			reason = "inferred"
+			if m := lookup(r.Preset.Brand, r.Preset.Model).model; m != nil && m.documented() {
+				reason = "documented"
+			}
+		}
+		return Plan{Decision: Decision{"catalog", Original, reason}, endpoint: endpoint}, nil
 	}
 	if r.Manual != "" {
 		if r.Profiles != nil || len(r.Manual) > 8192 || strings.ContainsAny(r.Manual, "\r\n\x00") {

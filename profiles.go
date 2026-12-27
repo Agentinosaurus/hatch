@@ -1,64 +1,62 @@
 package hatch
 
 import (
-	"bytes"
 	"encoding/xml"
-	"io"
 	"math"
 	"strings"
 
 	"github.com/agentinosaurus/hatch/media"
 )
 
+// Rotation preserves the declared ONVIF orientation. Unspecified rotation
+// is only comparable to another unspecified rotation. AUTO can change at
+// runtime, even if both profiles currently report the same angle.
+type Rotation struct {
+	XMLName xml.Name `json:"-"`
+	Mode    string   `xml:"http://www.onvif.org/ver10/schema Mode"`
+	Degree  string   `xml:"http://www.onvif.org/ver10/schema Degree"`
+}
+
+func (r Rotation) fixed() bool {
+	if r == (Rotation{}) {
+		return true
+	}
+	if r.Mode != "ON" && r.Mode != "OFF" {
+		return false
+	}
+	switch r.Degree {
+	case "", "0", "90", "180", "270":
+		return true
+	}
+	return false
+}
+
 // StreamProfile contains local ONVIF identifiers. Keep the whole record local.
 type StreamProfile struct {
 	Token  string `xml:"token,attr" json:"-"`
 	Source struct {
-		Token  string `xml:"SourceToken"`
-		Bounds struct {
+		Token    string   `xml:"http://www.onvif.org/ver10/schema SourceToken"`
+		ViewMode string   `xml:"ViewMode,attr"`
+		Rotate   Rotation `xml:"http://www.onvif.org/ver10/schema Extension>Rotate"`
+		Bounds   struct {
 			X      int `xml:"x,attr"`
 			Y      int `xml:"y,attr"`
 			Width  int `xml:"width,attr"`
 			Height int `xml:"height,attr"`
-		} `xml:"Bounds"`
-	} `xml:"VideoSourceConfiguration" json:"-"`
+		} `xml:"http://www.onvif.org/ver10/schema Bounds"`
+	} `xml:"http://www.onvif.org/ver10/schema VideoSourceConfiguration" json:"-"`
 	Encoder struct {
-		Encoding   string `xml:"Encoding"`
+		Encoding   string `xml:"http://www.onvif.org/ver10/schema Encoding"`
 		Resolution struct {
-			Width  int `xml:"Width"`
-			Height int `xml:"Height"`
-		} `xml:"Resolution"`
+			Width  int `xml:"http://www.onvif.org/ver10/schema Width"`
+			Height int `xml:"http://www.onvif.org/ver10/schema Height"`
+		} `xml:"http://www.onvif.org/ver10/schema Resolution"`
 		Rate struct {
-			Bitrate  int `xml:"BitrateLimit"`
-			FPS      int `xml:"FrameRateLimit"`
-			Interval int `xml:"EncodingInterval"`
-		} `xml:"RateControl"`
-	} `xml:"VideoEncoderConfiguration"`
-}
-
-func ParseProfiles(data []byte) []StreamProfile {
-	if len(data) > 2<<20 {
-		return nil
-	}
-	d := xml.NewDecoder(bytes.NewReader(data))
-	var profiles []StreamProfile
-	for {
-		tok, err := d.Token()
-		if err == io.EOF {
-			break
-		}
-		if err != nil {
-			return nil
-		}
-		if el, ok := tok.(xml.StartElement); ok && el.Name.Local == "Profiles" {
-			var p StreamProfile
-			if len(profiles) >= 256 || d.DecodeElement(&p, &el) != nil {
-				return nil
-			}
-			profiles = append(profiles, p)
-		}
-	}
-	return profiles
+			Bitrate  int `xml:"http://www.onvif.org/ver10/schema BitrateLimit"`
+			FPS      int `xml:"http://www.onvif.org/ver10/schema FrameRateLimit"`
+			Interval int `xml:"http://www.onvif.org/ver10/schema EncodingInterval"`
+		} `xml:"http://www.onvif.org/ver10/schema RateControl"`
+	} `xml:"http://www.onvif.org/ver10/schema VideoEncoderConfiguration"`
 }
 
 type Mode string
@@ -94,7 +92,7 @@ func (p StreamProfile) valid() bool {
 }
 
 func sameView(p, base StreamProfile) bool {
-	if !p.valid() || !base.valid() || p.Source != base.Source || strings.TrimSpace(p.Source.Token) == "" || p.Source.Bounds.Width <= 0 || p.Source.Bounds.Height <= 0 {
+	if !p.valid() || !base.valid() || p.Source != base.Source || !p.Source.Rotate.fixed() || strings.TrimSpace(p.Source.Token) == "" || p.Source.Bounds.Width <= 0 || p.Source.Bounds.Height <= 0 {
 		return false
 	}
 	a, b := p.Encoder.Resolution, base.Encoder.Resolution

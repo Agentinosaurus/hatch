@@ -1,4 +1,4 @@
-# Native device APIs · 0.10.0
+# Native device APIs · 0.10.1
 
 Import `github.com/agentinosaurus/hatch/device` to connect to a camera, Shelly device or Home Assistant sensor. If you already know the endpoint, you can skip discovery. Applications using only `hatch.Discover` do not compile the RTSP client. See the [compilable examples](example_test.go) and [security guidance](../SECURITY.md).
 

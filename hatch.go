@@ -194,6 +194,14 @@ func collect(all []sighting, r *Report, key []byte) {
 			d.Name = cleanName(v.name)
 		}
 		if !slices.Contains(d.Services, v.service) {
+			// A second reply can advertise a different port for the same
+			// transport. Keep the choices visible but don't infer which one
+			// belongs to the advertised camera. RTSP and RTSPS can coexist.
+			if (v.service.Kind == RTSP || v.service.Kind == RTSPS) && slices.ContainsFunc(d.Services, func(previous Service) bool {
+				return previous.Kind == v.service.Kind && previous.URL != v.service.URL
+			}) {
+				groups[i].conflict = true
+			}
 			if len(d.Services) >= maxServices {
 				r.Truncated = true
 				continue
