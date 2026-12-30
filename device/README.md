@@ -1,4 +1,4 @@
-# Native device APIs · 0.10.1
+# Native device APIs
 
 Import `github.com/agentinosaurus/hatch/device` to connect to a camera, Shelly device or Home Assistant sensor. If you already know the endpoint, you can skip discovery. Applications using only `hatch.Discover` do not compile the RTSP client. See the [compilable examples](example_test.go) and [security guidance](../SECURITY.md).
 
@@ -7,6 +7,23 @@ Import `github.com/agentinosaurus/hatch/device` to connect to a camera, Shelly d
 Use a **private IPv4 address** in each endpoint URL. The device can be on another subnet reachable through a router or VPN. The client rejects hostnames, public addresses and IPv6 before calling `DialContext`. A custom dialer can further restrict permitted routes.
 
 TLS with a verified certificate is the default. If the certificate identifies the device by name, set `TLSName` to an independently trusted name. Hatch uses it for certificate verification and still dials the IP address. Use `Roots` for a trusted private CA. HTTP and RTSP require `AllowPlaintext`. Home Assistant always requires HTTPS.
+
+## MQTT and Bluetooth measurements
+
+Hatch v0.11.0 adds two read-only APIs. The application supplies the broker address or the Bluetooth advertisement.
+
+* `ValidateMQTT` checks the endpoint, topic and transport policy without dialing. `SubscribeMQTT(ctx, endpoint, topic, options, callback)` runs a clean MQTT 3.1.1 session for one exact topic. It requests QoS 0 and passes the payload and retained flag to the callback. Use `mqtts://` for TLS. Cleartext `mqtt://` requires `AllowPlaintext`. The client rejects wildcards, system topics and packets over 16 KiB. A callback error or context cancellation ends the subscription. Set broker permissions separately and grant only the required subscription. The application owns reconnects, payload interpretation and deduplication.
+* `DecodeBTHome` accepts [BTHome v2](https://bthome.io/format/) service data after the two UUID bytes for FCD2. It returns typed measurements and the optional packet ID. The caller supplies the radio transport. The supported subset includes temperature, humidity, pressure, illumination, CO₂, particulate matter, power, binary sensors and button events. Unsupported objects, encrypted payloads and truncated advertisements yield an error without partial results. A Bluetooth address and packet counter cannot authenticate a sender.
+
+```go
+sample, err := device.DecodeBTHome([]byte{0x40, 0x12, 0xe2, 0x04})
+if err != nil {
+    return err
+}
+for _, measurement := range sample.Values {
+    fmt.Println(measurement.Kind, measurement.Value, measurement.Unit)
+}
+```
 
 ## Selecting a source
 

@@ -118,6 +118,8 @@ Hatch sends the multicast queries in parallel. Each round defaults to 2.2 second
 - **RTSP and RTSPS** provide video and audio over interleaved TCP, G.711 listening and talkback on compatible devices, and optional in-memory H.264 pre-roll.
 - **Shelly Gen2+** exposes selected local sensor and power readings. Switch and light operations require a separate grant.
 - **Home Assistant** supports HTTPS reads of a single user-selected sensor or binary sensor.
+- **MQTT 3.1.1** lets `device.SubscribeMQTT` receive messages on one exact topic at QoS 0. TLS is the default.
+- **BTHome v2** lets `device.DecodeBTHome` parse unencrypted measurement and button data from Bluetooth advertisements supplied by your app. Treat readings as unauthenticated.
 
 Discovery and catalogue lookups work without FFmpeg. The optional `media.Probe` adapter needs an external `ffprobe` executable. To add the native RTSP client and sensor APIs, import `github.com/agentinosaurus/hatch/device` and run `go mod tidy`. See the [native API guide](device/README.md) for permissions and supported formats.
 
